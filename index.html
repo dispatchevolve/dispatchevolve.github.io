@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DispatchEvolve autonomously evolves industrial ride-hailing dispatch policies under coupled multi-objective constraints.">
+  <meta name="theme-color" content="#ffffff">
+  <title>DispatchEvolve — Autonomous Policy Evolution for Industrial Dispatch Engines</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23071a33'/%3E%3Cpath d='M12 42 25 20l12 18 15-25' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='37' cy='38' r='6' fill='%23ff5b1a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="site-nav" aria-label="Primary navigation">
+    <div class="nav-inner">
+      <a class="wordmark" href="#top" aria-label="DispatchEvolve home">
+        Dispatch<span>Evolve</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span>
+        <span class="sr-only">Toggle navigation</span>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="#abstract">Abstract</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#case-study">Case Study</a>
+        <a href="#deployment">Deployment</a>
+      </div>
+      <p class="venue">KDD 2027 ADS Submission</p>
+    </div>
+  </nav>
+
+  <main id="main">
+    <header class="hero" id="top">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1>DispatchEvolve: Autonomous Policy Evolution for Industrial Ride-Hailing Dispatch Engines with Multi-Objective Constraints</h1>
+          <p class="authors">
+            <a href="mailto:zyuan779@connect.hkust-gz.edu.cn">Zirui Yuan<sup>*</sup></a>,
+            <a href="mailto:tlyu077@connect.hkust-gz.edu.cn">Tengfei Lyu<sup>*</sup></a>,
+            <a href="mailto:peterwan@didiglobal.com">Kai Wan</a>,
+            <a href="mailto:leoliuxu@didiglobal.com">Xu Liu</a>,
+            <a href="mailto:sunzhui@didiglobal.com">Zhui Sun</a>,
+            <a href="mailto:luzihao@didiglobal.com">Zihao Lu</a>,
+            <a href="mailto:malimarey@didiglobal.com">Li Ma</a>,
+            <a href="mailto:liuh@ust.hk">Hao Liu<sup>†</sup></a>
+          </p>
+          <p class="affiliations">HKUST (Guangzhou) <span>·</span> DiDi Chuxing</p>
+          <p class="author-notes"><sup>*</sup> Equal contribution. <sup>†</sup> Corresponding author.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="dispatchevolve-paper.pdf" target="_blank" rel="noopener">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+              Paper
+            </a>
+            <a class="button" href="https://github.com/dispatchevolve/DispatchEvolve" target="_blank" rel="noopener">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg>
+              Code
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="DispatchEvolve turns local opportunities into globally feasible engines">
+          <svg class="route-map" viewBox="0 0 700 460" role="img" aria-labelledby="route-title route-desc">
+            <title id="route-title">DispatchEvolve evolution path</title>
+            <desc id="route-desc">A mature engine is diagnosed, evolved locally, and integrated into a Pareto-feasible engine.</desc>
+            <g class="map-lines">
+              <path d="M34 101 108 64 176 112 250 81 303 146 376 110"/>
+              <path d="M48 256 118 208 190 263 262 216 330 274 407 232"/>
+              <path d="M92 357 160 324 223 371 286 328 353 371 426 332"/>
+              <path d="M108 64 118 208M176 112 190 263M250 81 262 216M303 146 330 274M160 324 190 263M286 328 262 216M353 371 330 274"/>
+            </g>
+            <g class="map-nodes">
+              <circle cx="34" cy="101" r="6"/><circle cx="108" cy="64" r="6"/><circle cx="176" cy="112" r="6"/>
+              <circle cx="250" cy="81" r="6"/><circle cx="303" cy="146" r="6"/><circle cx="376" cy="110" r="6"/>
+              <circle cx="48" cy="256" r="6"/><circle cx="118" cy="208" r="6"/><circle cx="190" cy="263" r="6"/>
+              <circle cx="262" cy="216" r="11" class="engine-node"/><circle cx="330" cy="274" r="6"/><circle cx="407" cy="232" r="6"/>
+              <circle cx="92" cy="357" r="6"/><circle cx="160" cy="324" r="6"/><circle cx="223" cy="371" r="6"/>
+              <circle cx="286" cy="328" r="6"/><circle cx="353" cy="371" r="6"/><circle cx="426" cy="332" r="6"/>
+            </g>
+            <g class="evolution-path">
+              <path d="M262 216 C360 174 411 160 474 182 S578 232 653 135"/>
+              <circle cx="262" cy="216" r="14"/>
+              <circle cx="448" cy="174" r="10"/>
+              <circle cx="531" cy="211" r="10"/>
+              <circle cx="653" cy="135" r="15"/>
+            </g>
+            <g class="axis-lines">
+              <path d="M472 384V278M472 384H657"/>
+              <path d="M486 365 516 350 548 332 580 293 612 266 647 243"/>
+            </g>
+            <g class="frontier-nodes">
+              <circle cx="486" cy="365" r="6"/><circle cx="516" cy="350" r="6"/><circle cx="548" cy="332" r="6"/>
+              <circle cx="580" cy="293" r="7"/><circle cx="612" cy="266" r="7"/><circle cx="647" cy="243" r="7"/>
+            </g>
+            <text x="248" y="188">Mature engine</text>
+            <text x="436" y="145">Diagnose</text>
+            <text x="513" y="184">Evolve locally</text>
+            <text x="587" y="112">Integrate globally</text>
+            <text x="478" y="414">Globally feasible objective space</text>
+          </svg>
+          <div class="visual-thesis" aria-hidden="true">
+            <span>Trace evidence</span><i></i>
+            <span>Local policies</span><i></i>
+            <span>Pareto engine</span>
+          </div>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#abstract"><span>Read the paper story</span><i></i></a>
+    </header>
+
+    <section class="section abstract-section" id="abstract">
+      <div class="section-grid">
+        <div class="section-heading">
+          <p class="section-index">01</p>
+          <h2>Abstract</h2>
+        </div>
+        <div class="section-content abstract-copy">
+          <p>Ride-hailing dispatch engines must adapt continually to changing demand, supply, and driver behavior while protecting several coupled business objectives. Production improvement, however, still relies heavily on experts to identify a scenario, propose a policy change, validate it by offline replay, and advance it to an online A/B test.</p>
+          <p>We formulate the task as <strong>constrained multi-objective dispatch engine evolution</strong> and propose DispatchEvolve. Trace-Grounded Local Policy Evolution constructs scenario-specific opportunities from decision traces and replay outcomes, filters them with an opportunity critic, and evolves only the relevant policies under local guardrails. Pareto-Guided Global Engine Integration models relations among the resulting candidates, evaluates their combinations as complete engines, and retains globally feasible, non-dominated improvements in a cross-round archive.</p>
+          <p>On frozen test logs from four cities, DispatchEvolve is the only evaluated method that improves all six objectives over the incumbent in every city. Only 25 of 147 complete-engine compositions improve all six objectives while satisfying the broadcast-rate constraint, confirming that local gains are not reliably additive.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section challenge-section" aria-labelledby="challenge-title">
+      <div class="section-grid">
+        <div class="section-heading">
+          <p class="section-index">Why</p>
+          <h2 id="challenge-title">Whole-engine evolution stalls near a mature system</h2>
+        </div>
+        <div class="section-content">
+          <p class="section-lede">Direct program evolution assumes that nearby edits provide direction, the target is already known, and local improvements compose. Industrial dispatch violates all three assumptions.</p>
+          <div class="challenge-list">
+            <article>
+              <span>01</span>
+              <h3>Feedback is diluted</h3>
+              <p>Narrow gains disappear in full-data replay, while broad edits often violate coupled objective guardrails.</p>
+            </article>
+            <article>
+              <span>02</span>
+              <h3>Opportunities are hidden</h3>
+              <p>A weak scenario may be exogenous; actionable gaps require trace evidence and policy attribution.</p>
+            </article>
+            <article>
+              <span>03</span>
+              <h3>Local gains interact</h3>
+              <p>Policies can reinforce, cancel, duplicate, or conflict once assembled into a complete engine.</p>
+            </article>
+          </div>
+          <figure class="paper-figure figure-wide">
+            <button class="figure-button" type="button" data-zoom-src="motivation.png" aria-label="Enlarge local optimum motivation figure">
+              <img src="motivation.png" alt="Comparison showing DispatchEvolve escaping the short-edit neighborhood around an expert-tuned engine and reaching a feasible six-objective region.">
+              <span>Expand figure</span>
+            </button>
+            <figcaption>DispatchEvolve composes improvements evolved across multiple local regions, moving beyond the short-edit neighborhood around the expert-tuned engine.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section method-section" id="method">
+      <div class="section-grid">
+        <div class="section-heading">
+          <p class="section-index">02</p>
+          <h2>From trace-grounded opportunities to globally feasible engines</h2>
+        </div>
+        <div class="section-content">
+          <p class="section-lede">DispatchEvolve separates the problem into two connected search spaces: focused local evolution where the signal is visible, then full-engine integration where coupled constraints are measurable.</p>
+          <div class="method-flow">
+            <div class="method-inputs">
+              <p class="flow-label">Evidence</p>
+              <ul>
+                <li><span>01</span> Decision traces</li>
+                <li><span>02</span> Replay outcomes</li>
+                <li><span>03</span> Editable policies</li>
+                <li><span>04</span> Historical A/B records</li>
+              </ul>
+            </div>
+
+            <article class="stage stage-local">
+              <header>
+                <span>Stage 1</span>
+                <h3>Trace-Grounded Local Policy Evolution</h3>
+              </header>
+              <ol>
+                <li><strong>Discover</strong><span>Partition scenarios and expose objective gaps.</span></li>
+                <li><strong>Attribute</strong><span>Join outcomes with policy-level decision traces.</span></li>
+                <li><strong>Critique</strong><span>Reject opportunities that are unlikely to be actionable.</span></li>
+                <li><strong>Evolve</strong><span>Edit only related policies under local guardrails.</span></li>
+              </ol>
+              <p class="stage-output">Output · locally validated policy candidates</p>
+            </article>
+
+            <div class="flow-connector" aria-hidden="true">
+              <span></span>
+              <svg viewBox="0 0 42 18"><path d="M1 9h36M30 2l8 7-8 7"/></svg>
+            </div>
+
+            <article class="stage stage-global">
+              <header>
+                <span>Stage 2</span>
+                <h3>Pareto-Guided Global Engine Integration</h3>
+              </header>
+              <ol>
+                <li><strong>Relate</strong><span>Model hard conflicts and soft interactions.</span></li>
+                <li><strong>Compose</strong><span>Use archive context to propose complete engines.</span></li>
+                <li><strong>Replay</strong><span>Measure joint effects on full evolution data.</span></li>
+                <li><strong>Archive</strong><span>Retain feasible, non-dominated engines across rounds.</span></li>
+              </ol>
+              <p class="stage-output">Output · globally feasible Pareto archive</p>
+            </article>
+
+            <div class="engine-output">
+              <svg aria-hidden="true" viewBox="0 0 64 64"><path d="M9 18h46v33H9z"/><path d="M18 18V9h28v9M20 34l8 8 17-19"/></svg>
+              <p>A/B-ready<br><strong>engine</strong></p>
+            </div>
+          </div>
+          <div class="method-note">
+            <p>The online-uplift assessment ranks only engines already proven feasible by offline replay. It never changes the objective vector or the Pareto relation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section results-section" id="results">
+      <div class="section-grid">
+        <div class="section-heading">
+          <p class="section-index">03</p>
+          <h2>Evidence across the evolution-to-deployment path</h2>
+        </div>
+        <div class="section-content">
+          <p class="result-claim">The <em>only</em> evaluated method to improve <em>all six objectives</em> in every offline city.</p>
+          <div class="metric-rail" aria-label="Headline offline results">
+            <div>
+              <strong>4 / 4</strong>
+              <span>cities with six-objective offline feasibility</span>
+            </div>
+            <div>
+              <strong>15</strong>
+              <span>evaluations to improve all six objectives on average</span>
+            </div>
+            <div>
+              <strong>25 / 147</strong>
+              <span>complete-engine compositions globally feasible</span>
+            </div>
+          </div>
+
+          <div class="result-layout">
+            <figure class="paper-figure">
+              <div class="figure-header">
+                <div>
+                  <p>Search trajectory</p>
+                  <h3>Offline evaluation efficiency</h3>
+                </div>
+                <button class="zoom-label" type="button" data-zoom-src="evaluation-efficiency.png">Expand</button>
+              </div>
+              <button class="figure-button" type="button" data-zoom-src="evaluation-efficiency.png" aria-label="Enlarge offline evaluation efficiency figure">
+                <img src="evaluation-efficiency.png" alt="Evaluation efficiency curves showing DispatchEvolve reaching six improved objectives after 15 evaluations.">
+              </button>
+              <figcaption>DispatchEvolve reaches six improved objectives on average after 15 engine evaluations; the strongest baseline reaches five after 30.</figcaption>
+            </figure>
+
+            <div class="ablation-panel">
+              <p class="figure-kicker">City A ablation · Avg. Δ</p>
+              <h3>Every mechanism contributes</h3>
+              <div class="bar-list">
+                <div><span>Full DispatchEvolve</span><i style="--bar:100%"></i><strong>+0.616</strong></div>
+                <div><span>w/o Combination LLM</span><i style="--bar:88%"></i><strong>+0.542</strong></div>
+                <div><span>w/o Opportunity Critic</span><i style="--bar:81%"></i><strong>+0.498</strong></div>
+                <div><span>w/o Trace Evidence</span><i style="--bar:74%"></i><strong>+0.457</strong></div>
+                <div><span>w/o Pareto References</span><i style="--bar:65%"></i><strong>+0.398</strong></div>
+                <div class="bar-critical"><span>w/o Candidate Relations</span><i style="--bar:1%"></i><strong>+0.000</strong></div>
+              </div>
+              <p class="panel-note">Without explicit candidate relations, independently evolved policies cannot be reliably integrated into a feasible engine.</p>
+            </div>
+          </div>
+
+          <div class="opportunity-strip">
+            <figure class="paper-figure compact-figure">
+              <button class="figure-button" type="button" data-zoom-src="opportunity-landscape.png" aria-label="Enlarge opportunity landscape figure">
+                <img src="opportunity-landscape.png" alt="Opportunity landscape and critic accuracy analysis.">
+              </button>
+            </figure>
+            <div>
+              <p class="figure-kicker">Opportunity actionability</p>
+              <h3>A gap is not yet an opportunity</h3>
+              <p>Across 560 local searches, a larger scene performance gap does not predict whether evolution will succeed. The DPO-tuned Qwen3-8B critic reaches <strong>63.2% decision accuracy</strong>, compared with 42.7% for the base model.</p>
+              <dl>
+                <div><dt>982</dt><dd>unique opportunities discovered</dd></div>
+                <div><dt>771</dt><dd>retained by the critic</dd></div>
+                <div><dt>59.8%</dt><dd>local-search success rate</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section composition-section" aria-labelledby="composition-title">
+      <div class="section-grid">
+        <div class="section-heading">
+          <p class="section-index">17.0%</p>
+          <h2 id="composition-title">Why local gains are not additive</h2>
+        </div>
+        <div class="section-content composition-grid">
+          <figure class="paper-figure">
+            <button class="figure-button" type="button" data-zoom-src="global-composition.png" aria-label="Enlarge global composition feasibility figure">
+              <img src="global-composition.png" alt="Worst eligibility margins of feasible and infeasible complete-engine compositions grouped by Pareto archive size.">
+            </button>
+            <figcaption>Pareto-archive context and global composition feasibility across full-engine evaluations.</figcaption>
+          </figure>
+          <div class="composition-copy">
+            <p class="big-number">25 <span>/ 147</span></p>
+            <h3>complete-engine compositions satisfy every condition.</h3>
+            <p>Local candidates can overlap in scenes, policies, and metrics. DispatchEvolve therefore never sums their isolated gains: each composition is installed into a runnable engine and evaluated against all six objectives plus the broadcast-rate constraint.</p>
+            <blockquote>Richer Pareto context accompanies more feasible proposals, but it never replaces complete-engine replay.</blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section case-section" id="case-study">
+      <div class="section-grid">
+        <div class="section-heading">
+          <p class="section-index">04</p>
+          <h2>From one trace to a globally balanced engine</h2>
+        </div>
+        <div class="section-content">
+          <p class="section-lede">A trace-localized ETA filter edit improves its target scene but carries an ETA trade-off. Global integration combines it with 15 complementary candidates and absorbs that local cost.</p>
+          <figure class="paper-figure case-figure">
+            <div class="figure-header">
+              <div>
+                <p>Policy-trace case study</p>
+                <h3>Conditional relaxation of one ETA filter</h3>
+              </div>
+              <button class="zoom-label" type="button" data-zoom-src="policy-trace.png">Expand</button>
+            </div>
+            <button class="figure-button" type="button" data-zoom-src="policy-trace.png" aria-label="Enlarge policy trace case study figure">
+              <img src="policy-trace.png" alt="Six representative order-driver paths under the original and updated dispatch engines.">
+            </button>
+          </figure>
+          <div class="tradeoff-comparison">
+            <div>
+              <p class="flow-label">Local candidate · paired scene replay</p>
+              <ul>
+                <li><span>AR</span><strong>+0.756%</strong></li>
+                <li><span>CR</span><strong>+0.570%</strong></li>
+                <li><span>DCAA</span><strong>+1.090%</strong></li>
+                <li class="tradeoff"><span>ETA</span><strong>−0.255%</strong></li>
+              </ul>
+            </div>
+            <div class="integration-arrow" aria-hidden="true">
+              <span>+ 15 complementary candidates</span>
+              <svg viewBox="0 0 96 24"><path d="M2 12h86M78 3l10 9-10 9"/></svg>
+            </div>
+            <div class="integrated-metrics">
+              <p class="flow-label">Integrated engine · full replay</p>
+              <ul>
+                <li><span>CR</span><strong>+0.325%</strong></li>
+                <li><span>AR</span><strong>+0.751%</strong></li>
+                <li><span>GMV</span><strong>+0.138%</strong></li>
+                <li><span>ETA</span><strong>+0.285%</strong></li>
+                <li><span>PCAA</span><strong>+0.148%</strong></li>
+                <li><span>DCAA</span><strong>+0.526%</strong></li>
+              </ul>
+            </div>
+          </div>
+          <p class="direction-note">All values are direction-aligned: positive is favorable after accounting for whether higher or lower is preferred.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section deployment-section" id="deployment">
+      <div class="section-grid">
+        <div class="section-heading">
+          <p class="section-index">05</p>
+          <h2>Deployment evidence</h2>
+        </div>
+        <div class="section-content">
+          <p class="section-lede">Four production A/B tests connect offline evolution to live marketplaces.</p>
+          <div class="table-wrap">
+            <table>
+              <caption>Selected relative changes from the incumbent engine. Stars denote nominal significance as reported by the platform.</caption>
+              <thead>
+                <tr>
+                  <th>City</th>
+                  <th>CR ↑</th>
+                  <th>GMV ↑</th>
+                  <th>AR ↑</th>
+                  <th>DCAA ↓</th>
+                  <th>ETA ↓</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th>City A</th><td class="sig">+0.72%*</td><td class="sig">+1.32%***</td><td>+0.49%</td><td class="sig">−3.09%**</td><td class="regression">+0.82%***</td></tr>
+                <tr><th>City B</th><td>+0.58%</td><td>+0.18%</td><td>+0.51%</td><td>+1.04%</td><td>−0.71%</td></tr>
+                <tr><th>City E</th><td class="sig">+1.07%**</td><td class="sig">+0.94%**</td><td class="sig">+0.97%***</td><td>+1.98%</td><td>−0.03%</td></tr>
+                <tr><th>City F</th><td>+0.46%</td><td>+0.48%</td><td>+0.37%</td><td>−0.82%</td><td>+0.32%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="caution"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 2 21h20L12 3Z"/><path d="M12 9v5M12 18h.01"/></svg><span><strong>Six nominally significant improvements and one nominally significant ETA degradation.</strong> City-level monitoring remains essential after deployment.</span></p>
+
+          <div class="cost-rail">
+            <div><strong>$103–115</strong><span>offline LLM cost per city</span></div>
+            <div><strong>≤ 11h 37m</strong><span>offline evolution time</span></div>
+            <div><strong>+0.68%–4.98%</strong><span>mean serving-latency change</span></div>
+          </div>
+          <p class="serving-note">No LLM inference, model loading, or additional service is required in the online dispatch path.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section resource-section">
+      <div class="section-grid">
+        <div class="section-heading">
+          <p class="section-index">06</p>
+          <h2>Explore the paper</h2>
+        </div>
+        <div class="section-content resource-grid">
+          <div class="resource-links">
+            <a href="dispatchevolve-paper.pdf" target="_blank" rel="noopener">
+              <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M7 3h12l6 6v20H7z"/><path d="M19 3v7h6M11 16h10M11 21h10"/></svg>
+              <span><strong>Paper</strong><small>Read the full KDD 2027 ADS submission</small></span>
+              <i>↗</i>
+            </a>
+            <a href="https://github.com/dispatchevolve/DispatchEvolve" target="_blank" rel="noopener">
+              <svg aria-hidden="true" viewBox="0 0 32 32"><path d="m11 10-7 6 7 6M21 10l7 6-7 6M19 5l-6 22"/></svg>
+              <span><strong>Code</strong><small>Implementation and reproducibility artifacts</small></span>
+              <i>↗</i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <a class="wordmark" href="#top">Dispatch<span>Evolve</span></a>
+      <p>Autonomous policy evolution for industrial dispatch engines.</p>
+      <a class="back-to-top" href="#top">Back to top <span>↑</span></a>
+    </div>
+  </footer>
+
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Expanded paper figure" aria-hidden="true">
+    <button class="lightbox-close" type="button" aria-label="Close expanded figure">Close</button>
+    <img src="" alt="">
+  </div>
+</body>
+</html>
