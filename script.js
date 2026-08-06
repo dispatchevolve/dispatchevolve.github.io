@@ -1,74 +1,54 @@
-const menuButton = document.querySelector(".menu-toggle");
-const navLinks = document.querySelector(".nav-links");
+const navLinks = [...document.querySelectorAll('.nav-link')];
+const sections = [...document.querySelectorAll('.section-anchor')];
+const revealItems = [...document.querySelectorAll('.reveal')];
+const lightbox = document.querySelector('.lightbox');
+const lightboxImage = lightbox.querySelector('img');
+const lightboxClose = lightbox.querySelector('.lightbox-close');
 
-menuButton?.addEventListener("click", () => {
-  const expanded = menuButton.getAttribute("aria-expanded") === "true";
-  menuButton.setAttribute("aria-expanded", String(!expanded));
-  navLinks.classList.toggle("open", !expanded);
-});
+const updateActiveNav = () => {
+  const marker = window.scrollY + 90;
+  let current = sections[0];
 
-navLinks?.addEventListener("click", (event) => {
-  if (event.target.closest("a")) {
-    menuButton?.setAttribute("aria-expanded", "false");
-    navLinks.classList.remove("open");
-  }
-});
-
-const observedSections = [...document.querySelectorAll("main [id]")];
-const sectionLinks = [...document.querySelectorAll(".nav-links a")];
-
-const activeSectionObserver = new IntersectionObserver((entries) => {
-  const visible = entries
-    .filter((entry) => entry.isIntersecting)
-    .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-
-  if (!visible) return;
-
-  sectionLinks.forEach((link) => {
-    link.classList.toggle("active", link.getAttribute("href") === `#${visible.target.id}`);
+  sections.forEach((section) => {
+    if (section.offsetTop <= marker) current = section;
   });
-}, {
-  rootMargin: "-20% 0px -68% 0px",
-  threshold: [0, 0.15, 0.5],
+
+  navLinks.forEach((link) => {
+    link.classList.toggle('is-active', link.getAttribute('href') === `#${current.id}`);
+  });
+};
+
+window.addEventListener('scroll', updateActiveNav, { passive: true });
+window.addEventListener('hashchange', updateActiveNav);
+updateActiveNav();
+
+const revealObserver = new IntersectionObserver(
+  (entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    });
+  },
+  { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+);
+
+revealItems.forEach((item) => revealObserver.observe(item));
+
+document.querySelectorAll('[data-lightbox]').forEach((button) => {
+  button.addEventListener('click', () => {
+    lightboxImage.src = button.dataset.lightbox;
+    lightboxImage.alt = button.dataset.alt || '';
+    lightbox.showModal();
+  });
 });
 
-observedSections.forEach((section) => activeSectionObserver.observe(section));
+const closeLightbox = () => {
+  lightbox.close();
+  lightboxImage.src = '';
+};
 
-const lightbox = document.querySelector(".lightbox");
-const lightboxImage = lightbox?.querySelector("img");
-const lightboxClose = lightbox?.querySelector(".lightbox-close");
-let lightboxTrigger = null;
-
-function openLightbox(trigger) {
-  lightboxTrigger = trigger;
-  lightboxImage.src = trigger.dataset.zoomSrc;
-  const nearbyImage = trigger.closest("figure")?.querySelector("img");
-  lightboxImage.alt = nearbyImage?.alt || "Expanded paper figure";
-  lightbox.classList.add("open");
-  lightbox.setAttribute("aria-hidden", "false");
-  document.body.classList.add("lightbox-open");
-  lightboxClose.focus();
-}
-
-function closeLightbox() {
-  lightbox.classList.remove("open");
-  lightbox.setAttribute("aria-hidden", "true");
-  lightboxImage.src = "";
-  document.body.classList.remove("lightbox-open");
-  lightboxTrigger?.focus();
-}
-
-document.querySelectorAll("[data-zoom-src]").forEach((trigger) => {
-  trigger.addEventListener("click", () => openLightbox(trigger));
-});
-
-lightboxClose?.addEventListener("click", closeLightbox);
-lightbox?.addEventListener("click", (event) => {
+lightboxClose.addEventListener('click', closeLightbox);
+lightbox.addEventListener('click', (event) => {
   if (event.target === lightbox) closeLightbox();
-});
-
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && lightbox?.classList.contains("open")) {
-    closeLightbox();
-  }
 });
