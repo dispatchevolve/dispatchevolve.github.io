@@ -12,6 +12,9 @@ const updateActiveNav = () => {
   sections.forEach((section) => {
     if (section.offsetTop <= marker) current = section;
   });
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+    current = sections[sections.length - 1];
+  }
 
   navLinks.forEach((link) => {
     link.classList.toggle('is-active', link.getAttribute('href') === `#${current.id}`);
@@ -40,15 +43,36 @@ document.querySelectorAll('[data-lightbox]').forEach((button) => {
     lightboxImage.src = button.dataset.lightbox;
     lightboxImage.alt = button.dataset.alt || '';
     lightbox.showModal();
+    lightboxImage.parentElement.scrollTo(0, 0);
   });
 });
 
 const closeLightbox = () => {
   lightbox.close();
-  lightboxImage.src = '';
 };
 
+lightbox.addEventListener('close', () => lightboxImage.removeAttribute('src'));
 lightboxClose.addEventListener('click', closeLightbox);
 lightbox.addEventListener('click', (event) => {
   if (event.target === lightbox) closeLightbox();
+});
+
+const citation = document.querySelector('#bibtex');
+const copyCitation = document.querySelector('.copy-citation');
+copyCitation.hidden = false;
+let resetCopyLabel;
+copyCitation.addEventListener('click', async () => {
+  clearTimeout(resetCopyLabel);
+  try {
+    await navigator.clipboard.writeText(citation.textContent);
+    copyCitation.textContent = 'Copied';
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(citation);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    copyCitation.textContent = 'Selected · Copy manually';
+  }
+  resetCopyLabel = setTimeout(() => { copyCitation.textContent = 'Copy BibTeX'; }, 2600);
 });

@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="DispatchEvolve autonomously evolves industrial ride-hailing dispatch policies under multiple objectives and hard operational constraints."
+      content="DispatchEvolve evolves ride-hailing dispatch policies under multiple business constraints. Accepted at KDD 2027, Applied Data Science Track."
     />
     <meta name="theme-color" content="#ffffff" />
-    <title>DispatchEvolve | KDD 2027 ADS</title>
+    <title>DispatchEvolve | KDD 2027 Applied Data Science Track</title>
     <link rel="stylesheet" href="styles.css" />
     <script src="script.js" defer></script>
   </head>
@@ -21,13 +21,14 @@
         <a class="nav-link" href="#method">Method</a>
         <a class="nav-link" href="#results">Results</a>
         <a class="nav-link" href="#production">A/B Tests</a>
+        <a class="nav-link" href="#citation">Citation</a>
         <a class="nav-top" href="#overview" aria-label="Back to top">Top <span aria-hidden="true">↑</span></a>
       </nav>
     </header>
 
     <main id="main">
       <section class="paper-hero section-anchor" id="overview">
-        <p class="venue">KDD 2027 ADS Submission</p>
+        <p class="venue">Accepted at KDD 2027 · Applied Data Science Track</p>
         <h1>DispatchEvolve: Autonomous Policy Evolution for Industrial Ride-Hailing Dispatch Engines with Multi-Objective Constraints</h1>
 
         <p class="authors">
@@ -40,24 +41,26 @@
           <span>Li Ma</span>,
           <span>Hao Liu<sup>†</sup></span>
         </p>
-        <p class="affiliations">HKUST(GZ) <span aria-hidden="true">·</span> Didichuxing Co. Ltd.</p>
+        <p class="affiliations">HKUST(GZ) <span aria-hidden="true">·</span> Didichuxing Co., Ltd.</p>
 
         <div class="paper-actions" aria-label="Paper resources">
           <a class="button button-secondary" href="https://github.com/dispatchevolve/DispatchEvolve" target="_blank" rel="noreferrer">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.7a9.5 9.5 0 0 0-3 18.5c.48.08.65-.2.65-.46v-1.67c-2.67.58-3.23-1.13-3.23-1.13-.43-1.1-1.06-1.4-1.06-1.4-.87-.6.07-.59.07-.59.96.07 1.47.99 1.47.99.86 1.47 2.25 1.05 2.8.8.08-.62.33-1.05.6-1.3-2.13-.24-4.37-1.07-4.37-4.7 0-1.04.37-1.9.99-2.56-.1-.24-.43-1.21.09-2.52 0 0 .8-.26 2.61.98A9.1 9.1 0 0 1 12 7.32a9 9 0 0 1 2.38.32c1.8-1.24 2.6-.98 2.6-.98.52 1.31.2 2.28.1 2.52.61.67.98 1.52.98 2.56 0 3.65-2.25 4.45-4.39 4.69.35.3.65.88.65 1.78v2.53c0 .26.18.55.66.46A9.5 9.5 0 0 0 12 2.7Z"/></svg>
             Code
           </a>
+          <a class="button button-secondary" href="#citation">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.6 5H5a2 2 0 0 0-2 2v6h4c0 2.5-1.5 4-4 5v2c5.6-1.1 7-5.2 7-9V5zm11 0H16a2 2 0 0 0-2 2v6h4c0 2.5-1.5 4-4 5v2c5.6-1.1 7-5.2 7-9V5z"/></svg>
+            BibTeX
+          </a>
         </div>
-        <p class="author-note">Paper and appendix are not publicly available at this time.</p>
-        <p class="author-note"><sup>*</sup> Equal contribution. Work done during internship at Didichuxing Co. Ltd. <span><sup>†</sup> Corresponding author.</span></p>
+        <p class="author-note"><sup>*</sup> Equal contribution. Work done during internship at Didichuxing Co., Ltd. <span><sup>†</sup> Corresponding author.</span></p>
       </section>
 
       <section class="paper-section method-section section-anchor" id="method">
         <h2>Method Overview</h2>
         <figure class="paper-figure figure-wide reveal">
           <button class="figure-button" type="button" data-lightbox="assets/method-overview.png" data-alt="Two-stage DispatchEvolve method overview">
-            <img src="assets/method-overview.png" alt="DispatchEvolve's two-stage framework: trace-grounded local policy evolution followed by Pareto-guided global engine integration" />
-            <span class="zoom-label">Click to enlarge <span aria-hidden="true">↗</span></span>
+            <img src="assets/method-overview.png" width="2350" height="893" alt="DispatchEvolve's two-stage framework: trace-grounded local policy evolution followed by Pareto-guided global engine integration" />
           </button>
           <figcaption>
             <strong>Figure 2.</strong> Stage I discovers and locally evolves trace-grounded opportunities. Stage II assembles and validates complete engines, maintains a cross-round Pareto archive, and selects the next incumbent or final A/B-ready engine.
@@ -68,10 +71,13 @@
       <section class="paper-section abstract-section">
         <h2>Abstract</h2>
         <p>
-          Ride-hailing dispatch engines must adapt continually to changing demand, supply, and driver behavior while protecting several coupled business objectives. Production improvement, however, still relies heavily on experts to identify a scenario, propose a policy change, validate it by offline replay, and advance it to an online A/B test. Automating this loop requires more than code generation. Around a mature engine, whole-engine edits provide little informative feedback, high-value scenarios and their responsible policies are not specified in advance, and locally beneficial edits may conflict when combined. We formulate the task as constrained multiobjective dispatch engine evolution and propose DispatchEvolve. Trace-Grounded Local Policy Evolution constructs scenario-specific opportunities from decision traces and replay outcomes, filters them with an opportunity critic, and evolves only the relevant policies under local guardrails. Pareto-Guided Global Engine Integration models relations among the resulting candidates, evaluates their combinations as complete engines, and retains globally feasible, non-dominated improvements in a cross-round archive. An assessment trained on historical A/B records is used only to rank archived engines for the next online test.
+          Ride-hailing dispatch engines must continually adapt to changing demand, supply, and driver behavior while protecting multiple coupled business objectives. In production, however, engine improvement still relies heavily on experts to identify an operating scenario, propose a policy change, validate it through offline replay, and advance it to an online A/B test. Automating this loop directly is difficult because whole-engine edits to a mature system rarely improve all objectives without regressions, so positive optimization signals are sparse. Remaining gains are concentrated in specific operating scenarios, yet which scenarios and policies to modify are unknown, and locally promising edits often conflict when integrated.
         </p>
         <p>
-          Across held-out replay logs from four cities, DispatchEvolve is the only evaluated method to improve all six objectives over the incumbent in every city. Across cities, it improves all six objectives on average after 15 engine evaluations, whereas the best-performing baseline improves only five after 30. Four production A/B tests show positive estimated completion-rate and GMV changes in every city, while also demonstrating that offline feasibility does not guarantee online non-regression and must be followed by city-level monitoring.
+          We formulate this task as constrained multiobjective dispatch engine evolution and propose DispatchEvolve. In each round, Trace-Grounded Local Policy Evolution discovers scenario-specific opportunities from decision traces and replay outcomes, filters them with an opportunity critic, and evolves only the relevant policies under local guardrails to produce candidate policies. Then, Pareto-Guided Global Engine Integration models interactions among these candidates, evaluates their combinations as complete engines, and maintains a cross-round Pareto archive of globally feasible engines. From this archive, an assessment trained on historical A/B records ranks them for the next round or online test.
+        </p>
+        <p>
+          On held-out replay logs from four cities, DispatchEvolve is the only evaluated method to improve all six objectives in every city under the matched budget, with 0.350% macro-average feasible improvement versus 0.088% for the strongest baseline. Across cities, it improves all six objectives on average after 15 equivalent engine evaluations, whereas the strongest baseline improves only five after 30. In four production A/B tests, DispatchEvolve yields positive CR and GMV estimates in every city, with nominally significant single-city gains up to 1.07% in CR, 1.32% in GMV, and 0.97% in AR, along with a 3.09% DCAA reduction.
         </p>
       </section>
 
@@ -80,15 +86,19 @@
         <ol class="contribution-list">
           <li class="reveal">
             <span class="contribution-number">1</span>
-            <p>We formulate industrial dispatch improvement as constrained, six-objective program evolution under hard operational guardrails.</p>
+            <p>We formulate dispatch improvement as a search for policies that improve at least one objective without degrading the others.</p>
           </li>
           <li class="reveal">
             <span class="contribution-number">2</span>
-            <p>We connect trace-grounded local search with relation-aware, Pareto-guided integration of complete dispatch engines.</p>
+            <p>We use decision traces to identify scenarios where a policy change could help, then test edits on those scenarios.</p>
           </li>
           <li class="reveal">
             <span class="contribution-number">3</span>
-            <p>We validate the complete workflow on held-out replay logs from four cities and in four production A/B tests.</p>
+            <p>We model conflicts between edits, replay complete engines and rank feasible alternatives from the Pareto archive.</p>
+          </li>
+          <li class="reveal">
+            <span class="contribution-number">4</span>
+            <p>We evaluate the method on held-out logs from four cities, measure deployment costs and run four production A/B tests.</p>
           </li>
         </ol>
       </section>
@@ -101,29 +111,42 @@
 
         <div class="evidence-line" aria-label="Offline result summary">
           <div><strong>4 / 4</strong><span>cities improve all six objectives</span></div>
-          <div><strong>15</strong><span>evaluations to reach all six on average</span></div>
+          <div><strong>15</strong><span>equivalent engine evaluations to reach six improved objectives on average</span></div>
           <div><strong>0.350%</strong><span>macro FAI, versus 0.088% for the strongest baseline</span></div>
         </div>
 
         <figure class="paper-figure figure-wide reveal">
           <button class="figure-button" type="button" data-lightbox="assets/offline-results-table.png" data-alt="Held-out offline performance across four Brazilian cities">
-            <img src="assets/offline-results-table.png" alt="Table 1 from the paper showing held-out offline performance across four Brazilian cities" loading="lazy" />
-            <span class="zoom-label">Click to enlarge <span aria-hidden="true">↗</span></span>
+            <img src="assets/offline-results-table.png" width="2072" height="1338" alt="Table 1 from the paper showing held-out offline performance across four Brazilian cities" loading="lazy" />
           </button>
-          <figcaption><strong>Table 1.</strong> Direction-aligned relative changes from the incumbent engine. FAI is zero unless all six objectives strictly improve and the broadcast-rate constraint is satisfied.</figcaption>
+          <figcaption><strong>Table 1.</strong> All seven methods are evaluated in four cities. Positive values indicate improvement. Feasible average improvement (FAI) is the mean of the six changes if all six are positive and the broadcast rate changes by more than −0.5%. Otherwise, FAI is zero.</figcaption>
         </figure>
+
+        <div class="figure-pair" id="efficiency">
+          <figure class="paper-figure reveal">
+            <button class="figure-button" type="button" data-lightbox="assets/evaluation-efficiency.png" data-alt="Four-city mean improved-objective count and FAI by equivalent engine evaluations">
+              <img src="assets/evaluation-efficiency.png" width="1340" height="790" alt="DispatchEvolve reaches six improved objectives on average at 15 equivalent engine evaluations. MEoH reaches five at 30." loading="lazy" />
+            </button>
+            <figcaption><strong>Figure 3.</strong> Lines show the mean number of improved objectives during search. Bars show DispatchEvolve’s mean FAI.</figcaption>
+          </figure>
+          <div class="analysis-copy reveal">
+            <p class="analysis-label">Evaluation efficiency</p>
+            <h3>How much replay does it take to improve all six objectives?</h3>
+            <p>One replay of the full evolution set counts as one evaluation. Replaying 10% of the set counts as one tenth of an evaluation.</p>
+            <p>For each city, we track the largest number of objectives improved so far by a single engine that meets the broadcast-rate constraint. The four-city mean reaches six after 15 equivalent engine evaluations for DispatchEvolve. The strongest baseline reaches five after 30.</p>
+          </div>
+        </div>
 
         <div class="figure-pair">
           <figure class="paper-figure reveal">
             <button class="figure-button" type="button" data-lightbox="assets/ablation.png" data-alt="City A component ablation measured by FAI">
-              <img src="assets/ablation.png" alt="City A component ablation measured by FAI" loading="lazy" />
-              <span class="zoom-label">Enlarge <span aria-hidden="true">↗</span></span>
+              <img src="assets/ablation.png" width="1340" height="789" alt="City A component ablation measured by FAI" loading="lazy" />
             </button>
-            <figcaption><strong>Figure 3.</strong> Full DispatchEvolve reaches 0.616% FAI; removing candidate relations reduces FAI to zero.</figcaption>
+            <figcaption><strong>Figure 4.</strong> The full method achieves 0.616% FAI in City A, outperforming all six ablations.</figcaption>
           </figure>
           <div class="analysis-copy reveal">
             <p class="analysis-label">Component evidence</p>
-            <h3>Each part of the two-stage workflow carries measurable value.</h3>
+            <h3>Removing candidate relations reduces FAI to zero in City A.</h3>
             <p>Replacing the fine-tuned Critic with Gemini 3 Flash reduces FAI to 0.364%. Removing trace evidence or the Opportunity Critic lowers it to 0.457% and 0.498%, while withholding Pareto references reduces it to 0.398%.</p>
           </div>
         </div>
@@ -131,17 +154,15 @@
         <div class="analysis-grid">
           <figure class="paper-figure reveal">
             <button class="figure-button" type="button" data-lightbox="assets/opportunity-critic.png" data-alt="Opportunity outcomes and Critic accuracy">
-              <img src="assets/opportunity-critic.png" alt="Opportunity outcomes and Critic accuracy from Figure 4 of the paper" loading="lazy" />
-              <span class="zoom-label">Enlarge <span aria-hidden="true">↗</span></span>
+              <img src="assets/opportunity-critic.png" width="1340" height="807" alt="Opportunity outcomes and Critic accuracy from Figure 5 of the paper" loading="lazy" />
             </button>
-            <figcaption><strong>Figure 4.</strong> The DPO-tuned Opportunity Critic reaches 63.2% accuracy.</figcaption>
+            <figcaption><strong>Figure 5.</strong> The DPO-tuned Opportunity Critic reaches 63.2% accuracy.</figcaption>
           </figure>
           <figure class="paper-figure reveal">
             <button class="figure-button" type="button" data-lightbox="assets/pareto-feasibility.png" data-alt="Engine feasibility by Pareto archive size">
-              <img src="assets/pareto-feasibility.png" alt="Engine feasibility by Pareto archive size from Figure 5 of the paper" loading="lazy" />
-              <span class="zoom-label">Enlarge <span aria-hidden="true">↗</span></span>
+              <img src="assets/pareto-feasibility.png" width="1340" height="825" alt="Engine feasibility by Pareto archive size from Figure 6 of the paper" loading="lazy" />
             </button>
-            <figcaption><strong>Figure 5.</strong> Feasibility rises from 8.3% to 42.9% as the archive grows from 1–4 to 12–14 entries.</figcaption>
+            <figcaption><strong>Figure 6.</strong> Feasibility rises from 8.3% to 42.9% as the archive grows from 1–4 to 12–14 entries.</figcaption>
           </figure>
         </div>
 
@@ -160,15 +181,14 @@
       <section class="paper-section production-section section-anchor" id="production">
         <div class="section-heading">
           <h2>Production A/B Tests</h2>
-          <p>Four city-level tests evaluate engines selected after offline feasibility screening.</p>
+          <p>The deployed engine in each city was selected by pairwise ranking from the final offline-feasible Pareto archive.</p>
         </div>
 
         <figure class="paper-figure figure-wide reveal">
           <button class="figure-button" type="button" data-lightbox="assets/production-ab-table.png" data-alt="Production A/B-test changes from the incumbent engine">
-            <img src="assets/production-ab-table.png" alt="Table 2 from the paper showing production A/B-test changes across four cities" loading="lazy" />
-            <span class="zoom-label">Click to enlarge <span aria-hidden="true">↗</span></span>
+            <img src="assets/production-ab-table.png" width="2072" height="618" alt="Table 2 from the paper showing production A/B-test changes across four cities" loading="lazy" />
           </button>
-          <figcaption><strong>Table 2.</strong> Estimated completion-rate and GMV changes are positive in every city; bold entries denote nominal significance.</figcaption>
+          <figcaption><strong>Table 2.</strong> The four tests cover seven metrics each. Completion rate and GMV estimates are positive in all four cities, with nominally significant gains in Cities A and E.</figcaption>
         </figure>
 
         <div class="production-summary">
@@ -184,7 +204,7 @@
             <strong>−3.09%</strong>
             <span>largest DCAA reduction</span>
           </div>
-          <p>City A also shows a nominally significant 0.82% ETA regression, reinforcing that offline feasibility is a disciplined promotion criterion—not a guarantee of online non-regression.</p>
+          <p>In City A, completion rate and GMV improved, but ETA rose by 0.82% (p = 0.0003). This trade-off illustrates why each deployment needs online monitoring.</p>
         </div>
 
         <div class="deployment-note">
@@ -192,18 +212,35 @@
           <p>One complete matched-budget run costs USD 103.32–115.37 per city and finishes within 11 hours 37 minutes. Mean serving latency changes by 0.68%–4.98%, with a 3.09% macro average.</p>
         </div>
       </section>
+      <section class="paper-section citation-section section-anchor" id="citation">
+        <h2>Citation</h2>
+        <div class="citation-header">
+          <span>BibTeX</span>
+          <button type="button" class="copy-citation" aria-live="polite" hidden>Copy BibTeX</button>
+        </div>
+        <pre><code id="bibtex">@inproceedings{yuan2027dispatchevolve,
+  title = {{DispatchEvolve}: Autonomous Policy Evolution for Industrial Ride-Hailing Dispatch Engines with Multi-Objective Constraints},
+  author = {Yuan, Zirui and Lyu, Tengfei and Wan, Kai and Liu, Xu and Sun, Zhui and Lu, Zihao and Ma, Li and Liu, Hao},
+  booktitle = {Proceedings of the 33rd {ACM SIGKDD} Conference on Knowledge Discovery and Data Mining V.1},
+  year = {2027},
+  publisher = {Association for Computing Machinery},
+  note = {Accepted, Applied Data Science Track},
+  url = {https://dispatchevolve.github.io/}
+}</code></pre>
+      </section>
     </main>
 
     <footer>
-      <p>DispatchEvolve · KDD 2027 ADS Submission</p>
+      <p>DispatchEvolve · KDD 2027 ADS</p>
       <div>
+        <a href="#citation">BibTeX</a>
         <a href="https://github.com/dispatchevolve/DispatchEvolve" target="_blank" rel="noreferrer">Code</a>
       </div>
     </footer>
 
     <dialog class="lightbox" aria-label="Expanded paper figure">
       <button class="lightbox-close" type="button" aria-label="Close expanded figure">×</button>
-      <img src="" alt="" />
+      <div class="lightbox-content"><img alt="" /></div>
     </dialog>
   </body>
 </html>
